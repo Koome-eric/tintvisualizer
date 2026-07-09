@@ -1,0 +1,6 @@
+{
+  "name": "TintVision",
+  "description": "See Your Vehicle Before You Tint It. Interactive premium window tint visualizer showcasing real-time cascading configs, SVG tint overlays, comparison sliders, and admin analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
