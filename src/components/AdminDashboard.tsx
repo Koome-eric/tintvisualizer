@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { AreaChart, Users, TrendingUp, Sparkles, Sliders, Layers, Calendar, ChevronRight, Activity, ArrowUpRight } from 'lucide-react';
 import { mockDashboardStats } from '../data/mockVehicles';
 

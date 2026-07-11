@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Save, Trash2, Calendar, FileDown, CheckCircle2, ChevronRight, Sliders, Car } from 'lucide-react';
 import { SavedConfiguration, Brand, CarModel, CarYear, CarTrim, CarColor, TintValues } from '../types';
 

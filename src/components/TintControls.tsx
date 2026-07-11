@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Sliders, Flame, Sun, Sparkles, AlertTriangle, Moon, Check } from 'lucide-react';
 import { TintValues } from '../types';
 

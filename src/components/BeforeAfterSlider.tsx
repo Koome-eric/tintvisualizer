@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { MoveLeft, MoveRight, Sliders, HelpCircle } from 'lucide-react';
 import { CarColor, TintValues } from '../types';
 import { SideViewSvg } from './VehicleSvgs';

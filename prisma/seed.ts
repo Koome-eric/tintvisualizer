@@ -1,199 +1,59 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-const defaultYears = [2026, 2025, 2024];
-
-const getTrimsForType = (type: string) => {
-  switch (type) {
-    case 'ev':
-      return [
-        { name: 'Standard Range', priceDelta: 0 },
-        { name: 'Long Range Dual Motor', priceDelta: 12000 },
-        { name: 'Performance Plaid', priceDelta: 28000 }
-      ];
-    case 'truck':
-      return [
-        { name: 'XL Utility', priceDelta: 0 },
-        { name: 'Lariat Edition', priceDelta: 15000 },
-        { name: 'Raptor Off-Road', priceDelta: 32000 }
-      ];
-    default:
-      return [
-        { name: 'Premium Base', priceDelta: 0 },
-        { name: 'Dynamic Sport', priceDelta: 6500 },
-        { name: 'Executive Platinum', priceDelta: 18000 }
-      ];
-  }
-};
-
-const getColorsForBrand = (brandName: string) => {
-  const colors: Record<string, { name: string; hex: string; isDark: boolean }[]> = {
-    'Toyota': [
-      { name: 'Midnight Black Metallic', hex: '#111318', isDark: true },
-      { name: 'Wind Chill Pearl White', hex: '#fbfcfd', isDark: false },
-      { name: 'Supersonic Red Accent', hex: '#be123c', isDark: true },
-      { name: 'Army Olive Green', hex: '#3f4e3c', isDark: true },
-      { name: 'Heavy Metal Silver', hex: '#6b7280', isDark: true }
-    ],
-    'Tesla': [
-      { name: 'Solid Stealth Black', hex: '#0a0a0a', isDark: true },
-      { name: 'Ultra Multi-Coat White', hex: '#f4f4f5', isDark: false },
-      { name: 'Midnight Silver Metallic', hex: '#3f3f46', isDark: true },
-      { name: 'Ultra Deep Crimson Red', hex: '#881337', isDark: true },
-      { name: 'Deep Sea Metallic Blue', hex: '#1e3a8a', isDark: true }
-    ],
-    'BMW': [
-      { name: 'Black Sapphire Metallic', hex: '#18181b', isDark: true },
-      { name: 'Alpine Frozen Matte White', hex: '#f3f4f6', isDark: false },
-      { name: 'Portimao Deep Racing Blue', hex: '#1d4ed8', isDark: true },
-      { name: 'Brooklyn Oxide Grey Accent', hex: '#cbd5e1', isDark: false },
-      { name: 'Isle of Man Green Pearl', hex: '#064e3b', isDark: true }
-    ]
-  };
-
-  return colors[brandName] || [
-    { name: 'Piano Black', hex: '#1c1917', isDark: true },
-    { name: 'Chalk White', hex: '#fafaf9', isDark: false },
-    { name: 'Silver Slate', hex: '#78716c', isDark: true },
-    { name: 'Oceanic Blue', hex: '#0369a1', isDark: true },
-    { name: 'Guards Red', hex: '#b91c1c', isDark: true }
-  ];
-};
+// Full license audit performed against each file's embedded Sketchfab
+// metadata / license.txt. commercialUse=false entries are CC-BY-NC or
+// CC-BY-NC-SA — they stay in the catalog (so nothing is silently lost)
+// but are filtered out of the public funnel by /api/car-models unless
+// you flip the flag after securing a commercial license.
+const CAR_ASSETS = [
+  { slug: "vw-beetle-1963", make: "volkswagen", makeLabel: "Volkswagen", label: "Beetle", year: "1963", format: "gltf", filePath: "/models/vw-beetle-1963/scene.gltf", author: "DisneyCars", sourceUrl: "https://sketchfab.com/supercarmodels", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "chevrolet-camaro-1970", make: "chevrolet", makeLabel: "Chevrolet", label: "Camaro", year: "1970", format: "gltf", filePath: "/models/chevrolet-camaro-1970/scene.gltf", author: "DisneyCars", sourceUrl: "https://sketchfab.com/supercarmodels", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "vw-golf-gti-mk1-1976", make: "volkswagen", makeLabel: "Volkswagen", label: "Golf GTI Mk1", year: "1976", format: "glb", filePath: "/models/vw-golf-gti-mk1-1976.glb", author: "Ddiaz Design", sourceUrl: "https://sketchfab.com/ddiaz-design", licenseType: "CC-BY-NC-SA-4.0", commercialUse: false },
+  { slug: "ford-gt-lm-spec-ii-2006", make: "ford", makeLabel: "Ford", label: "GT LM Spec II Test Car", year: "2006", format: "gltf", filePath: "/models/ford-gt-lm-spec-ii-2006/scene.gltf", author: "kevin (ケビン)", sourceUrl: "https://sketchfab.com/sohyalebret", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "mini-jcw-r56-2011", make: "mini", makeLabel: "Mini", label: "John Cooper Works (R56)", year: "2011", format: "gltf", filePath: "/models/mini-jcw-r56-2011/scene.gltf", author: "DisneyCars", sourceUrl: "https://sketchfab.com/supercarmodels", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "vw-golf-gti-clubsport-mk7-2016", make: "volkswagen", makeLabel: "Volkswagen", label: "Golf GTI Clubsport Mk7", year: "2016", format: "glb", filePath: "/models/vw-golf-gti-clubsport-mk7-2016.glb", author: "Ddiaz Design", sourceUrl: "https://sketchfab.com/ddiaz-design", licenseType: "CC-BY-NC-SA-4.0", commercialUse: false },
+  { slug: "dodge-challenger-hellcat-2018", make: "dodge", makeLabel: "Dodge", label: "Challenger SRT Hellcat", year: "2018", format: "gltf", filePath: "/models/dodge-challenger-hellcat-2018/scene.gltf", author: "Emmanual Robinson, Jr.", sourceUrl: "https://sketchfab.com/3001105", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "audi-etron-vision-gt-2018", make: "audi", makeLabel: "Audi", label: "e-tron Vision Gran Turismo", year: "2018", format: "gltf", filePath: "/models/audi-etron-vision-gt-2018/scene.gltf", author: "kevin (ケビン)", sourceUrl: "https://sketchfab.com/sohyalebret", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "ford-gt-heritage-2019", make: "ford", makeLabel: "Ford", label: "GT Heritage Edition", year: "2019", format: "gltf", filePath: "/models/ford-gt-heritage-2019/scene.gltf", author: "Ddiaz Design", sourceUrl: "https://sketchfab.com/ddiaz-design", licenseType: "CC-BY-NC-SA-4.0", commercialUse: false },
+  { slug: "honda-nsx-2019", make: "honda", makeLabel: "Honda", label: "NSX", year: "2019", format: "gltf", filePath: "/models/honda-nsx-2019/scene.gltf", author: "Ddiaz Design", sourceUrl: "https://sketchfab.com/ddiaz-design", licenseType: "CC-BY-NC-SA-4.0", commercialUse: false },
+  { slug: "chevrolet-corvette-c8-2020", make: "chevrolet", makeLabel: "Chevrolet", label: "Corvette C8 Stingray Convertible", year: "2020", format: "gltf", filePath: "/models/chevrolet-corvette-c8-2020/scene.gltf", author: "Ddiaz Design", sourceUrl: "https://sketchfab.com/ddiaz-design", licenseType: "CC-BY-4.0", commercialUse: true },
+  // Community model titled "Cavallo Daytona SP3" (author avoided naming Ferrari directly) — visually a Ferrari Daytona SP3.
+  { slug: "ferrari-daytona-sp3-2022", make: "ferrari", makeLabel: "Ferrari", label: "Daytona SP3", year: "2022", format: "gltf", filePath: "/models/ferrari-daytona-sp3-2022/scene.gltf", author: "DisneyCars", sourceUrl: "https://sketchfab.com/supercarmodels", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "toyota-hilux-2022", make: "toyota", makeLabel: "Toyota", label: "Hilux", year: "2022", format: "gltf", filePath: "/models/toyota-hilux-2022/scene.gltf", author: "BHP3D", sourceUrl: "https://sketchfab.com/BHP3D", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "chevrolet-malibu-1965", make: "chevrolet", makeLabel: "Chevrolet", label: "Malibu", year: "1965", format: "gltf", filePath: "/models/chevrolet-malibu-1965/scene.gltf", author: "Joko_P", sourceUrl: "https://sketchfab.com/joko_p", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "mclaren-p1", make: "mclaren", makeLabel: "McLaren", label: "P1", year: null, format: "gltf", filePath: "/models/mclaren-p1/scene.gltf", author: "David Gvakharia", sourceUrl: "https://sketchfab.com/DavidAnd3D", licenseType: "Sketchfab Standard", commercialUse: true },
+  { slug: "bmw-e36-m3", make: "bmw", makeLabel: "BMW", label: "E36 M3", year: null, format: "glb", filePath: "/models/bmw-e36-m3.glb", author: "Martin Trafas", sourceUrl: "https://sketchfab.com/Bexxie", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "chrysler-new-yorker-1971", make: "chrysler", makeLabel: "Chrysler", label: "New Yorker", year: "1971", format: "glb", filePath: "/models/chrysler-new-yorker-1971.glb", author: "lokeig", sourceUrl: "https://sketchfab.com/lokeig", licenseType: "CC-BY-NC-4.0", commercialUse: false },
+  { slug: "fiat-abarth-500", make: "fiat", makeLabel: "Fiat", label: "Abarth 500", year: null, format: "gltf", filePath: "/models/fiat-abarth-500/scene.gltf", author: "Luquita", sourceUrl: "https://sketchfab.com/speedmodel", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "ford-mustang-1965", make: "ford", makeLabel: "Ford", label: "Mustang", year: "1965", format: "gltf", filePath: "/models/ford-mustang-1965/scene.gltf", author: "Pooya_dh", sourceUrl: "https://sketchfab.com/Pooya_dh", licenseType: "CC-BY-NC-4.0", commercialUse: false },
+  { slug: "hummer-ev", make: "hummer", makeLabel: "Hummer", label: "EV", year: null, format: "glb", filePath: "/models/hummer-ev.glb", author: "Ajay Gawde", sourceUrl: "https://sketchfab.com/aagawde", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "hyundai-kona", make: "hyundai", makeLabel: "Hyundai", label: "Kona", year: null, format: "gltf", filePath: "/models/hyundai-kona/scene.gltf", author: "GT Cars", sourceUrl: "https://sketchfab.com/Car2022", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "lamborghini-aventador", make: "lamborghini", makeLabel: "Lamborghini", label: "Aventador", year: null, format: "gltf", filePath: "/models/lamborghini-aventador/scene.gltf", author: "Outlaw Games™", sourceUrl: "https://sketchfab.com/Outlaw_Games", licenseType: "CC-BY-NC-4.0", commercialUse: false },
+  { slug: "mercedes-sl65-amg", make: "mercedes", makeLabel: "Mercedes-Benz", label: "SL65 AMG", year: null, format: "gltf", filePath: "/models/mercedes-sl65-amg/scene.gltf", author: "All-Wide", sourceUrl: "https://sketchfab.com/dsm350", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "mercedes-sl63-amg", make: "mercedes", makeLabel: "Mercedes-Benz", label: "SL63 AMG", year: null, format: "gltf", filePath: "/models/mercedes-sl63-amg/scene.gltf", author: "Black Snow", sourceUrl: "https://sketchfab.com/BlackSnow02", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "pagani-huayra-r", make: "pagani", makeLabel: "Pagani", label: "Huayra R", year: null, format: "gltf", filePath: "/models/pagani-huayra-r/scene.gltf", author: "kevin (ケビン)", sourceUrl: "https://sketchfab.com/sohyalebret", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "porsche-911", make: "porsche", makeLabel: "Porsche", label: "911", year: null, format: "gltf", filePath: "/models/porsche-911/scene.gltf", author: "Arslon.Aminboyv™", sourceUrl: "https://sketchfab.com/RxARSLON", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "porsche-gt3-rs", make: "porsche", makeLabel: "Porsche", label: "GT3 RS", year: null, format: "gltf", filePath: "/models/porsche-gt3-rs/scene.gltf", author: "Black Snow", sourceUrl: "https://sketchfab.com/BlackSnow02", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "renault-5", make: "renault", makeLabel: "Renault", label: "5", year: null, format: "gltf", filePath: "/models/renault-5/scene.gltf", author: "boitaloran", sourceUrl: "https://sketchfab.com/boitaloran", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "datsun-100a", make: "datsun", makeLabel: "Datsun", label: "100A (Satsuma Stok)", year: null, format: "glb", filePath: "/models/datsun-100a.glb", author: "Viewman", sourceUrl: "https://sketchfab.com/Viewman", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "ford-f100-1967", make: "ford", makeLabel: "Ford", label: "F-100", year: "1967", format: "glb", filePath: "/models/ford-f100-1967.glb", author: "Lokeig", sourceUrl: "https://sketchfab.com/lokeig", licenseType: "CC-BY-NC-4.0", commercialUse: false },
+  { slug: "toyota-gt86", make: "toyota", makeLabel: "Toyota", label: "GT-86", year: null, format: "gltf", filePath: "/models/toyota-gt86/scene.gltf", author: "Car2022", sourceUrl: "https://sketchfab.com/Car2022", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "toyota-supra-mk4-1997", make: "toyota", makeLabel: "Toyota", label: "Supra Mk4", year: "1997", format: "gltf", filePath: "/models/toyota-supra-mk4-1997/scene.gltf", author: "Pooya_dh", sourceUrl: "https://sketchfab.com/Pooya_dh", licenseType: "CC-BY-NC-4.0", commercialUse: false },
+  { slug: "other-muscle-car-generic", make: "other", makeLabel: "Other", label: "Muscle Car (Generic)", year: null, format: "glb", filePath: "/models/other-muscle-car-generic.glb", author: "the_86_guy", sourceUrl: "https://sketchfab.com/the_86_guy", licenseType: "CC-BY-4.0", commercialUse: true },
+  { slug: "other-cyberpunk-concept", make: "other", makeLabel: "Other", label: "Cyberpunk Concept", year: null, format: "glb", filePath: "/models/other-cyberpunk-concept.glb", author: "4d_Bob", sourceUrl: "https://sketchfab.com/3d_Bob", licenseType: "CC-BY-4.0", commercialUse: true },
+];
 
 async function main() {
-  console.log('Seeding TintVision database...');
-
-  // Clean existing tables
-  await prisma.savedConfiguration.deleteMany();
-  await prisma.carColor.deleteMany();
-  await prisma.carTrim.deleteMany();
-  await prisma.carYear.deleteMany();
-  await prisma.carModel.deleteMany();
-  await prisma.brand.deleteMany();
-
-  const brandData = [
-    {
-      name: 'Toyota',
-      models: [
-        { name: 'Camry Hybrid', type: 'sedan' },
-        { name: 'RAV4 Crossover', type: 'suv' },
-        { name: 'Prius Prime EV', type: 'ev' },
-        { name: 'Tacoma DualCab', type: 'truck' },
-        { name: 'GR Supra Coupe', type: 'coupe' }
-      ]
-    },
-    {
-      name: 'Tesla',
-      models: [
-        { name: 'Model S Plaid', type: 'ev' },
-        { name: 'Model 3 Highland', type: 'ev' },
-        { name: 'Model X Falcon', type: 'ev' },
-        { name: 'Model Y Juniper', type: 'ev' },
-        { name: 'Cybertruck Tri-Motor', type: 'truck' }
-      ]
-    },
-    {
-      name: 'BMW',
-      models: [
-        { name: '3 Series Sedan', type: 'sedan' },
-        { name: 'i5 All-Electric', type: 'ev' },
-        { name: 'M4 Competition Coupe', type: 'coupe' },
-        { name: 'X5 SAV Sports SUV', type: 'suv' },
-        { name: 'i8 Hybrid Supercar', type: 'coupe' }
-      ]
-    }
-  ];
-
-  for (const b of brandData) {
-    const brand = await prisma.brand.create({
-      data: { name: b.name }
+  for (const asset of CAR_ASSETS) {
+    await prisma.carAsset.upsert({
+      where: { slug: asset.slug },
+      update: asset,
+      create: asset,
     });
-
-    for (const m of b.models) {
-      const model = await prisma.carModel.create({
-        data: {
-          name: m.name,
-          type: m.type,
-          brandId: brand.id
-        }
-      });
-
-      // Seed Colors for Model
-      const brandColors = getColorsForBrand(b.name);
-      for (const col of brandColors) {
-        await prisma.carColor.create({
-          data: {
-            name: col.name,
-            hex: col.hex,
-            isDark: col.isDark,
-            modelId: model.id
-          }
-        });
-      }
-
-      // Seed Years, Trims for Model
-      for (const yearVal of defaultYears) {
-        const carYear = await prisma.carYear.create({
-          data: {
-            year: yearVal,
-            modelId: model.id
-          }
-        });
-
-        const trims = getTrimsForType(m.type);
-        for (const trim of trims) {
-          await prisma.carTrim.create({
-            data: {
-              name: trim.name,
-              priceDelta: trim.priceDelta,
-              yearId: carYear.id
-            }
-          });
-        }
-      }
-    }
   }
-
-  // Seed sample configurations
-  await prisma.savedConfiguration.createMany({
-    data: [
-      {
-        name: 'My Stealth Model S',
-        brandName: 'Tesla',
-        modelName: 'Model S Plaid',
-        year: 2026,
-        trimName: 'Performance Plaid',
-        colorName: 'Solid Stealth Black',
-        colorHex: '#0a0a0a',
-        windshield: 70,
-        frontDriver: 20,
-        frontPassenger: 20,
-        rearDriver: 5,
-        rearPassenger: 5,
-        rearWindshield: 5,
-        sunroof: 15
-      },
-      {
-        name: 'Sleek M4 Coupe',
-        brandName: 'BMW',
-        modelName: 'M4 Competition Coupe',
-        year: 2025,
-        trimName: 'Dynamic Sport',
-        colorName: 'Alpine Frozen Matte White',
-        colorHex: '#f3f4f6',
-        windshield: 100,
-        frontDriver: 35,
-        frontPassenger: 35,
-        rearDriver: 15,
-        rearPassenger: 15,
-        rearWindshield: 15,
-        sunroof: 5
-      }
-    ]
-  });
-
-  console.log('TintVision database seeded successfully!');
+  console.log(`Seeded ${CAR_ASSETS.length} car assets (${CAR_ASSETS.filter((a) => a.commercialUse).length} commercial-use, ${CAR_ASSETS.filter((a) => !a.commercialUse).length} preview-only).`);
 }
 
 main()
@@ -201,6 +61,4 @@ main()
     console.error(e);
     process.exit(1);
   })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  .finally(() => prisma.$disconnect());

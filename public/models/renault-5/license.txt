@@ -1,0 +1,11 @@
+Model Information:
+* title:	Renault 5
+* source:	https://sketchfab.com/3d-models/renault-5-6a984d7ebad3463d82312882fb4e6f1f
+* author:	boitaloran (https://sketchfab.com/boitaloran)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Renault 5" (https://sketchfab.com/3d-models/renault-5-6a984d7ebad3463d82312882fb4e6f1f) by boitaloran (https://sketchfab.com/boitaloran) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

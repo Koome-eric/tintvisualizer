@@ -1,0 +1,11 @@
+Model Information:
+* title:	2011 Mini John Cooper Works (R56)
+* source:	https://sketchfab.com/3d-models/2011-mini-john-cooper-works-r56-1b628ba826f04ba79823ef62dccaa0df
+* author:	DisneyCars (https://sketchfab.com/supercarmodels)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2011 Mini John Cooper Works (R56)" (https://sketchfab.com/3d-models/2011-mini-john-cooper-works-r56-1b628ba826f04ba79823ef62dccaa0df) by DisneyCars (https://sketchfab.com/supercarmodels) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

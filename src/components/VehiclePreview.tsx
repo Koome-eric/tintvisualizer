@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Layers, Sparkles, Image as ImageIcon, Check, Sliders, HelpCircle } from 'lucide-react';
 import { CarColor, TintValues, ViewType } from '../types';
 import { SideViewSvg, FrontViewSvg, RearViewSvg, AiGlassOverlay } from './VehicleSvgs';

@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -10,84 +7,71 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Brand {
-  id        String     @id @default(uuid())
-  name      String     @unique
-  models    CarModel[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+model CarAsset {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  make          String   // matches ids in lib/vehicleData.ts, e.g. "porsche"
+  makeLabel     String   // display label, e.g. "Porsche"
+  label         String   // model label, e.g. "911", "GT3 RS"
+  year          String?  // release year if known
+  format        String   // "glb" | "gltf"
+  filePath      String   // path under /public, e.g. "/models/porsche-911/scene.gltf"
+
+  // Attribution — required by CC-BY style licenses, must be shown in-app.
+  author        String
+  sourceUrl     String
+  licenseType   String   // e.g. "CC-BY-4.0", "CC-BY-NC-4.0", "Sketchfab Standard"
+  commercialUse Boolean  @default(false) // true only for licenses that explicitly allow commercial use
+
+  createdAt     DateTime @default(now())
+
+  @@index([make])
+  @@index([commercialUse])
 }
 
-model CarModel {
-  id        String     @id @default(uuid())
-  name      String
-  type      String     // 'sedan' | 'suv' | 'truck' | 'coupe' | 'ev'
-  brandId   String
-  brand     Brand      @relation(fields: [brandId], references: [id], onDelete: Cascade)
-  years     CarYear[]
-  colors    CarColor[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+model Lead {
+  id            String   @id @default(cuid())
+  firstName     String
+  lastName      String
+  email         String
+  phone         String
+  createdAt     DateTime @default(now())
 
-  @@unique([brandId, name])
+  // vehicle selection snapshot
+  vehicleMake     String
+  vehicleAssetId  String   // CarAsset.id at time of selection (not a hard FK, so leads survive asset cleanup)
+  vehicleLabel    String   // denormalized CarAsset label, e.g. "911"
+  vehicleYear     String?
+  vehicleColor    String
+
+  // tint configuration snapshot (percent open, 0-100 = clearest)
+  windshieldTint      Int
+  frontWindowTint     Int
+  rearWindowTint      Int
+  rearWindshieldTint  Int
+  sunroofTint         Int
+
+  // survey answers
+  goals         String   // comma separated: privacy,heat,uv,appearance,security,glare
+  timeline      String   // asap | week | two_weeks | month | researching
+
+  // AI recommendation snapshot
+  recommendedTint     Int?
+  recommendedFilm     String?
+  privacyScore        Int?
+  heatRejectionScore  Int?
+  uvProtectionScore   Int?
+
+  appointment   Appointment?
+
+  @@index([email])
 }
 
-model CarYear {
-  id         String    @id @default(uuid())
-  year       Int
-  modelId    String
-  model      CarModel  @relation(fields: [modelId], references: [id], onDelete: Cascade)
-  trims      CarTrim[]
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-
-  @@unique([modelId, year])
-}
-
-model CarTrim {
-  id         String   @id @default(uuid())
-  name       String
-  priceDelta Float    @default(0)
-  yearId     String
-  year       CarYear  @relation(fields: [yearId], references: [id], onDelete: Cascade)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  @@unique([yearId, name])
-}
-
-model CarColor {
-  id        String   @id @default(uuid())
-  name      String
-  hex       String   // hex color code
-  isDark    Boolean  @default(true)
-  modelId   String
-  model     CarModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([modelId, name])
-}
-
-model SavedConfiguration {
-  id             String   @id @default(uuid())
-  name           String
-  brandName      String
-  modelName      String
-  year           Int
-  trimName       String
-  colorName      String
-  colorHex       String
-  
-  // Tint percentages stored as integers (VLT %)
-  windshield     Int      @default(100)
-  frontDriver    Int      @default(100)
-  frontPassenger Int      @default(100)
-  rearDriver     Int      @default(100)
-  rearPassenger  Int      @default(100)
-  rearWindshield Int      @default(100)
-  sunroof        Int      @default(100)
-
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+model Appointment {
+  id          String   @id @default(cuid())
+  leadId      String   @unique
+  lead        Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  scheduledAt DateTime
+  status      String   @default("requested") // requested | confirmed | completed | cancelled
+  createdAt   DateTime @default(now())
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Car, Sliders, Shield, FileDown, AreaChart, Eye, Settings, Sparkles, LogIn, ChevronDown, Check } from 'lucide-react';
 import { Brand, CarModel, CarYear, CarTrim, CarColor, TintValues, SavedConfiguration, ViewType } from './types';
 import { brands, mockSavedConfigurations } from './data/mockVehicles';
